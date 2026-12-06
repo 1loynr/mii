@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sanaa — MIMOSA SERVICE</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style>
+    :root {
+      --bg-sky: #e6f2ff;
+      --bg-white: #ffffff;
+      --bg-blue-soft: #cde4ff;
+      --yellow-bright: #ffd60a;
+      --yellow-warm: #ffea54;
+      --blue-royal: #0a4282;
+      --blue-vibrant: #1464be;
+      --blue-deep: #05264d;
+      --card-surface: rgba(255, 255, 255, 0.94);
+      --btn-surface: #0a4282;
+      --btn-hover: #1464be;
+      --border-soft: rgba(10, 66, 130, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--blue-deep);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 24px 16px;
+      position: relative;
+      overflow-x: hidden;
+      background-color: var(--bg-sky);
+      background-image:
+        radial-gradient(circle at 12% 14%, rgba(255, 214, 10, 0.52), transparent 42%),
+        radial-gradient(circle at 88% 18%, rgba(20, 100, 190, 0.24), transparent 45%),
+        radial-gradient(circle at 84% 86%, rgba(255, 214, 10, 0.46), transparent 44%),
+        radial-gradient(circle at 16% 84%, rgba(20, 100, 190, 0.26), transparent 44%),
+        linear-gradient(155deg, #ffffff 0%, #ebf5ff 48%, #d6eaff 100%);
+    }
+
+    .service-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .service-item {
+      position: absolute;
+      opacity: 0.45;
+    }
+
+    .item-1 { top: -12px; left: -18px; width: 175px; transform: rotate(-14deg); }
+    .item-2 { top: 6%; right: -20px; width: 165px; transform: rotate(16deg); }
+    .item-3 { bottom: 5%; left: -16px; width: 170px; transform: rotate(12deg); }
+    .item-4 { bottom: -14px; right: -16px; width: 180px; transform: rotate(-15deg); }
+    .item-5 { top: 44%; left: 3%; width: 100px; opacity: 0.35; transform: rotate(-8deg); }
+    .item-6 { top: 32%; right: 4%; width: 100px; opacity: 0.35; transform: rotate(10deg); }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 430px;
+      text-align: center;
+      padding: 32px 24px 28px;
+      border-radius: 28px;
+      background: var(--card-surface);
+      border: 2px solid #ffffff;
+      box-shadow:
+        0 20px 45px rgba(10, 66, 130, 0.16),
+        0 0 0 1px rgba(255, 214, 10, 0.45);
+      backdrop-filter: blur(12px);
+    }
+
+    .brand-header {
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(10, 66, 130, 0.12);
+    }
+
+    .brand-eyebrow {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 3.2px;
+      text-transform: uppercase;
+      color: var(--blue-vibrant);
+      background: rgba(255, 214, 10, 0.38);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .brand-logo {
+      font-family: 'Cinzel', serif;
+      font-size: 1.6rem;
+      font-weight: 800;
+      letter-spacing: 3.2px;
+      line-height: 1.15;
+      color: var(--blue-royal);
+      text-indent: 3.2px;
+    }
+
+    .brand-underline {
+      width: 90px;
+      height: 3px;
+      margin: 8px auto 0;
+      background: linear-gradient(90deg, var(--blue-vibrant), var(--yellow-bright), var(--blue-vibrant));
+      border-radius: 999px;
+    }
+
+    .avatar-wrapper {
+      width: 114px;
+      height: 114px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      padding: 4px;
+      background: linear-gradient(135deg, var(--yellow-bright), var(--blue-vibrant), var(--yellow-bright));
+      box-shadow: 0 12px 26px rgba(10, 66, 130, 0.22);
+    }
+
+    .avatar {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #04254e;
+      display: block;
+      border: 2px solid #ffffff;
+    }
+
+    h1 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--blue-deep);
+      margin-bottom: 4px;
+    }
+
+    .subtitle {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--blue-vibrant);
+      letter-spacing: 1px;
+      margin-bottom: 24px;
+      line-height: 1.4;
+    }
+
+    .links {
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .link-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: linear-gradient(135deg, var(--blue-royal) 0%, var(--blue-vibrant) 100%);
+      color: #ffffff;
+      text-decoration: none;
+      padding: 16px 20px;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      box-shadow: 0 8px 18px rgba(10, 66, 130, 0.18);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+      font-weight: 600;
+      font-size: 0.98rem;
+      cursor: pointer;
+      width: 100%;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .link-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(10, 66, 130, 0.26);
+      filter: brightness(1.06);
+    }
+
+    .link-content {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-align: left;
+    }
+
+    .link-card i.icon {
+      font-size: 1.32rem;
+      width: 28px;
+      text-align: center;
+    }
+
+    .whatsapp i.icon  { color: var(--yellow-bright); }
+    .instagram i.icon { color: #ffffff; }
+    .location i.icon  { color: var(--yellow-bright); }
+    .vcard i.icon     { color: #ffffff; }
+
+    .arrow {
+      color: var(--yellow-bright);
+      font-size: 0.9rem;
+      transition: transform 0.2s ease;
+    }
+
+    .link-card:hover .arrow {
+      transform: translateX(4px);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="service-layer" aria-hidden="true">
+    <svg class="service-item item-1" viewBox="0 0 160 180" fill="none">
+      <rect x="42" y="20" width="76" height="140" rx="16" stroke="#1464be" stroke-width="3.2"/>
+      <line x1="70" y1="34" x2="90" y2="34" stroke="#ffd60a" stroke-width="3.5" stroke-linecap="round"/>
+      <circle cx="80" cy="144" r="5" fill="#ffd60a"/>
+    </svg>
+
+    <svg class="service-item item-2" viewBox="0 0 160 160" fill="none">
+      <circle cx="80" cy="80" r="46" stroke="#ffd60a" stroke-width="3.5"/>
+      <path d="M56 80L72 96L106 62" stroke="#1464be" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+
+    <svg class="service-item item-3" viewBox="0 0 160 160" fill="none">
+      <rect x="36" y="24" width="88" height="112" rx="12" stroke="#1464be" stroke-width="3.2"/>
+      <line x1="56" y1="54" x2="104" y2="54" stroke="#ffd60a" stroke-width="3" stroke-linecap="round"/>
+      <line x1="56" y1="78" x2="104" y2="78" stroke="#1464be" stroke-width="2.8" stroke-linecap="round"/>
+      <line x1="56" y1="102" x2="88" y2="102" stroke="#ffd60a" stroke-width="3" stroke-linecap="round"/>
+    </svg>
+
+    <svg class="service-item item-4" viewBox="0 0 160 180" fill="none">
+      <rect x="42" y="20" width="76" height="140" rx="16" stroke="#ffd60a" stroke-width="3.5"/>
+      <circle cx="80" cy="88" r="22" stroke="#1464be" stroke-width="2.6" stroke-dasharray="4 4"/>
+    </svg>
+
+    <svg class="service-item item-5" viewBox="0 0 120 120" fill="none">
+      <circle cx="60" cy="60" r="34" stroke="#1464be" stroke-width="2.8"/>
+      <circle cx="60" cy="60" r="16" stroke="#ffd60a" stroke-width="2.8"/>
+    </svg>
+
+    <svg class="service-item item-6" viewBox="0 0 120 120" fill="none">
+      <rect x="28" y="20" width="64" height="80" rx="12" stroke="#ffd60a" stroke-width="3"/>
+      <line x1="48" y1="34" x2="72" y2="34" stroke="#1464be" stroke-width="2.8" stroke-linecap="round"/>
+    </svg>
+  </div>
+
+  <div class="container">
+    <div class="brand-header">
+      <div class="brand-eyebrow">MIMOSA SERVICE</div>
+      <div class="brand-logo">Sanaa</div>
+      <div class="brand-underline"></div>
+    </div>
+
+    <div class="avatar-wrapper">
+      <img src="./M.jpg" alt="Sanaa — MIMOSA SERVICE" class="avatar" />
+    </div>
+
+    <h1>Sanaa</h1>
+    <p class="subtitle">MIMOSA SERVICE</p>
+
+    <div class="links">
+      <a href="https://wa.me/212668813429" target="_blank" rel="noopener noreferrer" class="link-card whatsapp">
+        <div class="link-content">
+          <i class="fab fa-whatsapp icon"></i>
+          <span>WhatsApp</span>
+        </div>
+        <i class="fas fa-chevron-right arrow"></i>
+      </a>
+
+      <a href="https://www.instagram.com/mimosa.service?evlk=aDZmenE4YWM5ZnFj" target="_blank" rel="noopener noreferrer" class="link-card instagram">
+        <div class="link-content">
+          <i class="fab fa-instagram icon"></i>
+          <span>Instagram</span>
+        </div>
+        <i class="fas fa-chevron-right arrow"></i>
+      </a>
+
+      <a href="https://maps.app.goo.gl/v6cRhm1Lqcso6xeAA?g_st=ac" target="_blank" rel="noopener noreferrer" class="link-card location">
+        <div class="link-content">
+          <i class="fas fa-location-dot icon"></i>
+          <span>Localisation</span>
+        </div>
+        <i class="fas fa-chevron-right arrow"></i>
+      </a>
+
+      <a href="./mimosa-service-sanaa.vcf" download="mimosa-service-sanaa.vcf" class="link-card vcard">
+        <div class="link-content">
+          <i class="fas fa-address-card icon"></i>
+          <span>Enregistrer le contact</span>
+        </div>
+        <i class="fas fa-chevron-right arrow"></i>
+      </a>
+    </div>
+  </div>
+
+</body>
+</html>
